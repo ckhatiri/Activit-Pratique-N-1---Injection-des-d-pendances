@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+
+    <!-- Bean simple, sans dépendance -->
+    <bean id="dao" classe="dao.DaoImpl" injectionType="field"/>
+
+    <!-- Injection par FIELD (accès direct à l'attribut) -->
+    <bean id="metierField" classe="metier.MetierFieldImpl" injectionType="field">
+        <property name="dao" ref="dao"/>
+    </bean>
+
+    <!-- Injection par SETTER -->
+    <bean id="metierSetter" classe="metier.MetierSetterImpl" injectionType="setter">
+        <property name="dao" ref="dao"/>
+    </bean>
+
+    <!-- Injection par CONSTRUCTEUR -->
+    <bean id="metierConstructor" classe="metier.MetierConstructorImpl" injectionType="constructor">
+        <constructor-arg ref="dao"/>
+    </bean>
+
+</beans>
