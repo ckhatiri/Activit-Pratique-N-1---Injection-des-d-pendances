@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Bean DAO -->
+    <bean id="dao" class="dao.DaoImpl"></bean>
+
+    <!-- Bean Metier avec injection par constructeur -->
+    <bean id="metier" class="metier.MetierImpl">
+        <constructor-arg ref="dao"/>
+    </bean>
+
+    <!-- Alternative : injection par setter (à décommenter si besoin)
+    <bean id="metier" class="metier.MetierImpl">
+        <property name="dao" ref="dao"/>
+    </bean>
+    -->
+
+</beans>
